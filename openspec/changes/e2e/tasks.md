@@ -2,9 +2,9 @@
 
 ## 1. Playwright setup
 
-- [ ] 1.1 Add `@playwright/test` as a dev dependency and install Chromium locally (`npx playwright install chromium`); verify `npx playwright --version` prints the installed version
-- [ ] 1.2 `e2e/playwright.config.ts` with the server, projects, retries, trace and reporters from design.md, and the `e2e` script in `package.json`; verify `npm run e2e -- --list` starts without errors and lists no tests
-- [ ] 1.3 `e2e/tsconfig.json` referenced by the root `tsconfig.json`; `test-results/` and `playwright-report/` in `.gitignore` and in the `ignorePatterns` of `.oxlintrc.json`; verify `npm run typecheck` and `npm run lint` pass. Group 1 goes in one `chore:` commit
+- [x] 1.1 Add `@playwright/test` as a dev dependency and install Chromium locally (`npx playwright install chromium`); verify `npx playwright --version` prints the installed version
+- [x] 1.2 `e2e/playwright.config.ts` with the server, projects, retries, trace and reporters from design.md, and the `e2e` script in `package.json`; verify `npm run e2e -- --list` starts without errors and lists no tests
+- [x] 1.3 `e2e/tsconfig.json` referenced by the root `tsconfig.json`; `test-results/` and `playwright-report/` in `.gitignore` and in the `ignorePatterns` of `.oxlintrc.json`; verify `npm run typecheck` and `npm run lint` pass. Group 1 goes in one `chore:` commit
 
 ## 2. Seed the mock session once
 
