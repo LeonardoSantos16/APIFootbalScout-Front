@@ -27,17 +27,17 @@ export type AppRouter = ReturnType<typeof createAppRouter>
 export const bindSession = (router: AppRouter, queryClient: QueryClient): (() => void) => {
   onSessionEnded((notice) => {
     const { pathname, href } = router.state.location
-    queryClient.clear()
-    void router.navigate({
-      to: '/entrar',
-      search: { redirecionar: PUBLIC_PATHS.includes(pathname) ? undefined : href, aviso: notice },
-    })
+    void router
+      .navigate({
+        to: '/entrar',
+        search: { redirecionar: PUBLIC_PATHS.includes(pathname) ? undefined : href, aviso: notice },
+      })
+      .then(() => queryClient.clear())
   })
 
   return startSessionSync({
     onSignedOut: () => {
-      queryClient.clear()
-      void router.navigate({ to: '/entrar' })
+      void router.navigate({ to: '/entrar' }).then(() => queryClient.clear())
     },
     onAccountChanged: () => window.location.reload(),
   })

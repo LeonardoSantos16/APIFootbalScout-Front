@@ -8,8 +8,7 @@ export const useLeaveSession = () => {
   const navigate = useNavigate()
 
   const leave = (notice?: SessionNotice) => {
-    queryClient.clear()
-    void navigate({ to: '/entrar', search: { aviso: notice } })
+    void navigate({ to: '/entrar', search: { aviso: notice } }).then(() => queryClient.clear())
   }
 
   return {
