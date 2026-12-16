@@ -8,8 +8,8 @@
 
 ## 2. Seed the mock session once
 
-- [ ] 2.1 Unit tests (`test:` red): seeding the `dev:mock` session saves Ana's session and the `scout.mock.seeded` mark on an empty `localStorage`; keeps an existing session untouched; does not seed again when the mark is there and the session was cleared by "Sair"
-- [ ] 2.2 Green in one `fix:` commit: extract the seeding from `src/mocks/browser.ts` into a tested function inside `src/mocks/`; verify with `npm test` and, in `npm run dev:mock`, "Sair" followed by a reload stays on "Entrar"
+- [x] 2.1 Unit tests (`test:` red): seeding the `dev:mock` session saves Ana's session and the `scout.mock.seeded` mark on an empty `localStorage`; keeps an existing session untouched; does not seed again when the mark is there and the session was cleared by "Sair"
+- [x] 2.2 Green in one `fix:` commit: extract the seeding from `src/mocks/browser.ts` into a tested function inside `src/mocks/`; verify with `npm test` and, in `npm run dev:mock`, "Sair" followed by a reload stays on "Entrar"
 
 ## 3. Journeys
 
