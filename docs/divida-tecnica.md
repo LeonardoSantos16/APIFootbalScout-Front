@@ -142,3 +142,11 @@ Pendencias conhecidas que o front contorna hoje e que precisam de correcao em ou
 - **Problema:** `docs/frontend/erros.md` e `docs/frontend/fluxos-de-tela.md` do back-end nao citam o `If-Match`, o `412 relatorio.alterado_por_outra_requisicao` (nem o equivalente da shortlist) e o `428`, que o ADR 0005 do back-end introduziu.
 - **Contorno no front:** a copia local de `erros.md` ja traz os dois status e o codigo do relatorio; o tratamento esta no ADR 0006 do front.
 - **Correcao esperada:** acrescentar os codigos e uma secao de concorrencia nos docs do back-end.
+
+## Front
+
+### Sem regressao visual
+
+- **Problema:** nenhum teste compara a aparencia das telas; uma mudanca de token ou de CSS Module que quebre o layout so aparece na conferencia manual.
+- **Motivo de ter ficado de fora:** screenshots do Playwright mudam entre Windows e Linux pela renderizacao de fonte, entao as baselines das 50 stories teriam de ser geradas e atualizadas na imagem Docker do Playwright; com um olheiro como usuario, o custo ainda nao se paga (grilling dos testes e2e, Q6).
+- **Correcao esperada:** Playwright sobre o `storybook-static` com baselines geradas em Docker, ou Chromatic, quando a interface tiver mais de uma pessoa mexendo nela.

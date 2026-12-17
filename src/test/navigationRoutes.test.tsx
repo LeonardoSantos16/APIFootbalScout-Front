@@ -2,9 +2,10 @@ import { QueryClient } from '@tanstack/react-query'
 import { createMemoryHistory } from '@tanstack/react-router'
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { readSession } from '../api/session'
 import { SHORTLIST_IDS } from '../mocks/fixtures/shortlists'
+import { server } from '../mocks/server'
 import { createAppRouter } from '../router'
 import { scrollKey } from '../utils/pageChange'
 import { renderRoute } from './renderRoute'
@@ -23,7 +24,33 @@ const openMenu = async () => {
   return screen.findByRole('dialog', { name: 'Menu' })
 }
 
+const requestsWithoutToken = () => {
+  const calls: string[] = []
+  server.events.on('request:start', ({ request }) => {
+    const { pathname } = new URL(request.url)
+    if (pathname.startsWith('/api/') && !request.headers.has('Authorization')) calls.push(`${request.method} ${pathname}`)
+  })
+  return calls
+}
+
+afterEach(() => server.events.removeAllListeners())
+
 describe('topo', () => {
+  it('sai do inicio sem pedir as shortlists de novo sem token', async () => {
+    // Arrange
+    const { router } = renderRoute('/')
+    await screen.findByText('Laterais 2027')
+    const calls = requestsWithoutToken()
+
+    // Act
+    await userEvent.click(within(banner()).getByRole('button', { name: 'Sair' }))
+
+    // Assert
+    await waitFor(() => expect(router.state.location.pathname).toBe('/entrar'))
+    await screen.findByRole('heading', { name: 'Entrar' })
+    expect(calls).toEqual([])
+  })
+
   it('mostra o nome do app, a busca, Shortlists, o olheiro e Sair, sem Acompanhamentos nem Relatorios', async () => {
     // Act
     renderRoute(`/jogadores/1001/metricas${BRASILEIRAO_2025}`)

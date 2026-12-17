@@ -12,6 +12,7 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:watch": "vitest",
+    "e2e": "playwright test -c e2e",
     "gen:api": "node scripts/gen-api.mjs",
     "gen:tokens": "node scripts/gen-tokens.mjs",
     "api:snapshot": "node scripts/api-snapshot.mjs",
@@ -32,6 +33,7 @@
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@storybook/react-vite": "^10.6.1",
     "@tanstack/router-plugin": "^1.168.42",
     "@testing-library/jest-dom": "^7.0.1",

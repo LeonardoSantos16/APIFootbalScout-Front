@@ -25,3 +25,7 @@ dist-ssr
 
 storybook-static
 *.tsbuildinfo
+
+# Playwright
+test-results
+playwright-report

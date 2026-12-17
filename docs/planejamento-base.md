@@ -43,7 +43,7 @@ Nome da change no OpenSpec: identificador do back-end + nome (`f9-metricas-por-9
 
 ## 1. CI
 
-O workflow `.github/workflows/ci.yml` ja existe desde o scaffold: em push na `main` e em pull request, roda `gen:api` e `gen:tokens` com `git diff --exit-code`, `lint`, `typecheck`, `test`, `build` e `build-storybook`. Este item completa o que falta para ele servir de rede de seguranca do fluxo grilling -> wireframe -> spec -> TDD.
+O workflow `.github/workflows/ci.yml` ja existe desde o scaffold: em push na `main` e em pull request, roda `gen:api` e `gen:tokens` com `git diff --exit-code`, `lint`, `typecheck`, `test`, `build` e `build-storybook`. Este item completa o que falta para ele servir de rede de seguranca do fluxo grilling -> wireframe -> spec -> TDD. Concluido no item 10 (change `e2e`), que acrescentou o job de testes e2e; decisoes em [grilling/e2e.md](grilling/e2e.md).
 
 ## 2. F9 Metricas por 90
 
@@ -154,8 +154,8 @@ Consolida o que cada feature entregou com navegacao minima. O header no topo ent
 
 ## 10. Testes e2e
 
-Playwright contra `npm run dev:mock`, cobrindo os fluxos principais de cada feature, na CI depois do lint, do typecheck e dos testes de unidade. Avaliar regressao visual sobre as stories. Sem spec propria: os cenarios sao os das specs das features.
+Playwright contra `npm run dev:mock`, cobrindo os fluxos principais de cada feature, na CI depois do lint, do typecheck e dos testes de unidade. Sem spec propria: os cenarios sao os das specs das features. Absorve o item 1. Decisoes em [grilling/e2e.md](grilling/e2e.md); a regressao visual ficou para a divida tecnica.
 
 ## 11. Deploy
 
-Hospedagem com `/api` na mesma origem (a API nao tem CORS), fallback de rotas da SPA, MSW fora do build e deploy a partir da `main` com a CI verde. Provavelmente pede um ADR para a hospedagem.
+A CI ja roda `verify` e `e2e` em todo PR e na `main` (item 10). Hospedagem com `/api` na mesma origem (a API nao tem CORS), fallback de rotas da SPA, MSW fora do build e deploy a partir da `main` com a CI verde. Provavelmente pede um ADR para a hospedagem.
