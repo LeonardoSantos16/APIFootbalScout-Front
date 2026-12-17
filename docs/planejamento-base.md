@@ -43,7 +43,7 @@ Nome da change no OpenSpec: identificador do back-end + nome (`f9-metricas-por-9
 
 ## 1. CI
 
-O workflow `.github/workflows/ci.yml` ja existe desde o scaffold: em push na `main` e em pull request, roda `gen:api` e `gen:tokens` com `git diff --exit-code`, `lint`, `typecheck`, `test`, `build` e `build-storybook`. Este item completa o que falta para ele servir de rede de seguranca do fluxo grilling -> wireframe -> spec -> TDD. Absorvido pelo item 10 (change `e2e`), que acrescenta o job de testes e2e; decisoes em [grilling/e2e.md](grilling/e2e.md).
+O workflow `.github/workflows/ci.yml` ja existe desde o scaffold: em push na `main` e em pull request, roda `gen:api` e `gen:tokens` com `git diff --exit-code`, `lint`, `typecheck`, `test`, `build` e `build-storybook`. Este item completa o que falta para ele servir de rede de seguranca do fluxo grilling -> wireframe -> spec -> TDD. Concluido no item 10 (change `e2e`), que acrescentou o job de testes e2e; decisoes em [grilling/e2e.md](grilling/e2e.md).
 
 ## 2. F9 Metricas por 90
 

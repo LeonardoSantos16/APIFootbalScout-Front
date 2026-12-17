@@ -31,11 +31,11 @@ Each journey goes in its own `test:` commit, after it passes locally in both pro
 
 ## 5. Documentation
 
-- [ ] 5.1 `CLAUDE.md`: the `npm run e2e` command, the `dev:mock` signing in only on the first visit (clear site data to reset), Playwright in place and the `e2e/` folder in the architecture; `docs/planejamento-base.md` with item 1 done; verify the commands as documented
+- [x] 5.1 `CLAUDE.md`: the `npm run e2e` command, the `dev:mock` signing in only on the first visit (clear site data to reset), Playwright in place and the `e2e/` folder in the architecture; `docs/planejamento-base.md` with item 1 done; verify the commands as documented
 
 ## 6. Verification
 
-- [ ] 6.1 `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `npm run e2e` pass locally; the HTML report shows every journey in `desktop` and the `@mobile` ones in `mobile`, with no flaky retries
+- [x] 6.1 `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `npm run e2e` pass locally; the HTML report shows every journey in `desktop` and the `@mobile` ones in `mobile`, with no flaky retries
 
 ## 7. Retrospective
 
