@@ -158,4 +158,4 @@ Playwright contra `npm run dev:mock`, cobrindo os fluxos principais de cada feat
 
 ## 11. Deploy
 
-Hospedagem com `/api` na mesma origem (a API nao tem CORS), fallback de rotas da SPA, MSW fora do build e deploy a partir da `main` com a CI verde. Provavelmente pede um ADR para a hospedagem.
+A CI ja roda `verify` e `e2e` em todo PR e na `main` (item 10). Hospedagem com `/api` na mesma origem (a API nao tem CORS), fallback de rotas da SPA, MSW fora do build e deploy a partir da `main` com a CI verde. Provavelmente pede um ADR para a hospedagem.

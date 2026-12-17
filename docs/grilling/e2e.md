@@ -19,7 +19,7 @@ Conferidos antes e durante o grilling, mudam as respostas abaixo:
 
 ## Servidor e sessao
 
-- **Q2. Servidor:** `vite --mode mock` na porta 5174, subido pelo `webServer` do Playwright, com `reuseExistingServer` fora da CI. Sem build com o MSW, que o item 11 quer fora do build.
+- **Q2. Servidor:** `vite --mode mock` na porta 5174, subido pelo `webServer` do Playwright, com `reuseExistingServer` fora da CI. Um `globalSetup` abre cada pagina uma vez antes da suite (decidido na implementacao: com o Vite frio, a primeira leva em paralelo passava dos 10 s de espera). Sem build com o MSW, que o item 11 quer fora do build.
 - **Q3. Comecar deslogado:** pela interface, com "Sair". Nada no codigo de producao existe so para o teste.
 - **Q11. Rota protegida sem sessao:** o mock cria a sessao uma vez so por navegador, marcada em `scout.mock.seeded` no `localStorage`. Depois de "Sair", recarregar continua deslogado, como esperaria quem usa o `dev:mock` a mao; limpar o `localStorage` volta ao estado de fabrica. Cada teste comeca num contexto novo do Playwright, portanto logado. Entra como `fix:` do mock, com o `CLAUDE.md` atualizado. "Criar conta" segue navegando pela SPA, sem recarregar, ate usar a conta nova.
 
@@ -31,9 +31,9 @@ Conferidos antes e durante o grilling, mudam as respostas abaixo:
   3. Comparacao: escolher o segundo jogador pela busca, ver a realizada e uma recusada.
   4. Acompanhamento: abrir o do 1008 e ler o painel.
   5. Relatorio: criar rascunho, preencher, finalizar, criar correcao e ver a linha do tempo.
-  6. Shortlist: criar, adicionar pelo perfil, repriorizar por teclado, remover.
+  6. Shortlist: criar, adicionar pelo perfil, repriorizar por teclado em "Subir" (a alca de arrastar nao aparece em 375px), remover.
   7. Navegacao: menu do celular em 375px, pagina nao encontrada, inicio com as shortlists.
-  8. Renovacao: uma jornada que passa das 20 chamadas sem derrubar a sessao.
+  8. Renovacao: uma jornada que passa das 20 chamadas sem derrubar a sessao, sem recarregar a pagina, porque recarregar zera a contagem do mock.
 
   Mais um caso de `502` com "Tentar de novo".
 - **Q5. Navegadores:** Chromium em desktop para todas as jornadas e um projeto em 375px (Chromium com viewport de celular) que roda so as marcadas `@mobile`: navegacao, busca -> perfil -> abas e shortlist. Firefox e WebKit ficam de fora.

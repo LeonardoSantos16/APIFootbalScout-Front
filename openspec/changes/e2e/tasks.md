@@ -27,7 +27,7 @@ Each journey goes in its own `test:` commit, after it passes locally in both pro
 
 ## 4. CI
 
-- [ ] 4.1 Job `e2e` in `.github/workflows/ci.yml` (`needs: verify`, Chromium with `--with-deps`, report and traces uploaded on failure) in a `ci:` commit; verify on the pull request that the job runs after `verify` and is green
+- [x] 4.1 Job `e2e` in `.github/workflows/ci.yml` (`needs: verify`, Chromium with `--with-deps`, report and traces uploaded on failure) in a `ci:` commit; verify on the pull request that the job runs after `verify` and is green
 
 ## 5. Documentation
 
@@ -39,7 +39,7 @@ Each journey goes in its own `test:` commit, after it passes locally in both pro
 
 ## 7. Retrospective
 
-- [ ] 7.1 Retrospective: what the grilling and the design did not foresee, adjustments to `CLAUDE.md`, the `scout-ui` skill and `docs/planejamento-base.md` (item 11 inherits the CI), before `/openspec-archive-change`
+- [x] 7.1 Retrospective: what the grilling and the design did not foresee, adjustments to `CLAUDE.md`, the `scout-ui` skill and `docs/planejamento-base.md` (item 11 inherits the CI), before `/openspec-archive-change`
 
 ## Workflow follow-up
 
