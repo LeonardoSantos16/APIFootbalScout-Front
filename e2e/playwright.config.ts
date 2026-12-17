@@ -5,6 +5,7 @@ const PORT = 5174
 
 export default defineConfig({
   testDir: '.',
+  globalSetup: './support/warmup.ts',
   outputDir: '../test-results',
   fullyParallel: true,
   forbidOnly: isCI,
