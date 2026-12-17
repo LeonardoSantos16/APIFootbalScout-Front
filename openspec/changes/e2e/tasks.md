@@ -15,15 +15,15 @@
 
 Each journey goes in its own `test:` commit, after it passes locally in both projects that run it. A failure that points at app code becomes a separate `fix:` commit with its unit test.
 
-- [ ] 3.1 `e2e/support/` helpers (`signOut`, `searchFromTopBar`, `apiRequests`) together with `navegacao.spec.ts`: home with "Olá, Ana." and the four shortlists; `/xyz` and `/jogadores/abc` show "Página não encontrada."; at 375px "Menu" opens, "Shortlists" navigates with `aria-current="page"` and the menu closes; verify with `npm run e2e -- navegacao`
-- [ ] 3.2 `sessao.spec.ts`: "Sair", open `/shortlists`, sign in as Ana and land on `/shortlists`; "Criar conta" with a new e-mail lands signed in with the new name; verify with `npm run e2e -- sessao`
-- [ ] 3.3 `busca-e-metricas.spec.ts` (`@mobile`): search "rafael" from the top bar, open 1001, "Métricas", change the recorte, the URL carries it and a reload keeps it with the seven lines; verify with `npm run e2e -- busca-e-metricas` in both projects
-- [ ] 3.4 `comparacao.spec.ts`: from 1001, pick 1006 through the search and see both players side by side; with 1003 the rejection shows its reason; verify with `npm run e2e -- comparacao`
-- [ ] 3.5 `acompanhamento.spec.ts`: 1008 "Acompanhar" opens the panel with the baseline window and the three aferições; verify with `npm run e2e -- acompanhamento`
-- [ ] 3.6 `relatorio.spec.ts`: on 1003, create a rascunho, fill it, finalize it, create a correção and see the chain in the timeline; verify with `npm run e2e -- relatorio`
-- [ ] 3.7 `shortlist.spec.ts` (`@mobile`): create a shortlist, add 1008 and a second target from the player band, move one by keyboard and see the priorities swap, remove one; verify with `npm run e2e -- shortlist` in both projects
-- [ ] 3.8 `renovacao.spec.ts`: more than 20 API calls across the tabs of three players, the last page still loads and the URL never passed through `/entrar`; verify with `npm run e2e -- renovacao`
-- [ ] 3.9 `erro.spec.ts`: search "erro" shows "Não foi possível buscar agora." and "Tentar de novo" sends a new search request; verify with `npm run e2e -- erro`
+- [x] 3.1 `e2e/support/` helpers (`signOut`, `searchFromTopBar`, `apiRequests`) together with `navegacao.spec.ts`: home with "Olá, Ana." and the four shortlists; `/xyz` and `/jogadores/abc` show "Página não encontrada."; at 375px "Menu" opens, "Shortlists" navigates with `aria-current="page"` and the menu closes; verify with `npm run e2e -- navegacao`
+- [x] 3.2 `sessao.spec.ts`: "Sair", open `/shortlists`, sign in as Ana and land on `/shortlists`; "Criar conta" with a new e-mail lands signed in with the new name; verify with `npm run e2e -- sessao`
+- [x] 3.3 `busca-e-metricas.spec.ts` (`@mobile`): search "rafael" from the top bar, open 1001, "Métricas", change the recorte, the URL carries it and a reload keeps it with the seven lines; verify with `npm run e2e -- busca-e-metricas` in both projects
+- [x] 3.4 `comparacao.spec.ts`: from 1001, pick 1006 through the search and see both players side by side; with 1003 the rejection shows its reason; verify with `npm run e2e -- comparacao`
+- [x] 3.5 `acompanhamento.spec.ts`: 1008 "Acompanhar" opens the panel with the baseline window and the three aferições; verify with `npm run e2e -- acompanhamento`
+- [x] 3.6 `relatorio.spec.ts`: on 1003, create a rascunho, fill it, finalize it, create a correção and see the chain in the timeline; verify with `npm run e2e -- relatorio`
+- [x] 3.7 `shortlist.spec.ts` (`@mobile`): create a shortlist, add 1001 and 1006 from the player band, move one up with "Subir" by keyboard and see the priorities swap, remove one; verify with `npm run e2e -- shortlist` in both projects
+- [x] 3.8 `renovacao.spec.ts`: more than 20 API calls across the tabs of three players, the last page still loads and the URL never passed through `/entrar`; verify with `npm run e2e -- renovacao`
+- [x] 3.9 `erro.spec.ts`: search "erro" shows "Não foi possível buscar agora." and "Tentar de novo" sends a new search request; verify with `npm run e2e -- erro`
 
 ## 4. CI
 
